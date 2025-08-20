@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Average Calculator </title>
+</head>
+<body>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+    }
+
+    p {
+      font-weight: bold;
+    }
+  </style>
+<input type="text" id="inputValues" placeholder="Enter numbers separated by commas">
+<button onclick="calculateAverage()">Calculate Average</button>
+
+<p>Average: <span id="result"> </span></p>
+<script>
+  function calculateAverage() {
+    const input = document.getElementById("inputValues").value;
+    const numbers = input.split(",").map(Number);
+    const average = gor(...numbers);
+    document.getElementById("result").innerText = average;
+  }
+
+  function gor(...a) {
+    let sum = 0;
+    for (let i = 0; i < a.length; i++) {
+      sum += a[i];
+    }
+    let result = sum / a.length;
+    return result;
+  }
+</script>
+</body>
+</html>
